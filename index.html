@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History Volt — Complete Bundle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #fafaf7;
+    --cream: #f4f1e8;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    margin: 0 auto 40px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-price {
+    animation: fadeUp 0.6s 0.35s ease both;
+    margin-bottom: 40px;
+  }
+
+  .price-was {
+    font-size: 14px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-now {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price-now sup {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+  }
+
+  .hero-cta {
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .payment-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .pay-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .section {
+    padding: 72px 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    color: var(--black);
+  }
+
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .bundle-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .bundle-card:hover { transform: translateY(-2px); }
+
+  .bundle-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .bundle-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .bundle-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  .bundle-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── CHECKOUT ── */
+  .checkout-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+
+  .checkout-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .checkout-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 28px 32px;
+  }
+
+  .checkout-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .checkout-header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .checkout-body {
+    padding: 28px 32px;
+    background: var(--white);
+  }
+
+  .order-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .order-line:last-of-type { border-bottom: none; }
+
+  .order-line .label { color: var(--muted); }
+  .order-line .value { font-weight: 500; }
+  .order-line.total .label { font-weight: 500; color: var(--text); font-size: 15px; }
+  .order-line.total .value { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--black); }
+
+  .method-title {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+
+  .methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .method-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .method-btn:hover { border-color: var(--gold); color: var(--text); }
+  .method-btn.active { border-color: var(--gold); background: #fdf8ec; color: var(--text); }
+  .method-icon { font-size: 16px; }
+
+  .pay-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 12px;
+  }
+
+  .pay-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .secure-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .crypto-note {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #166534;
+    margin-bottom: 16px;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .crypto-note.show { display: block; }
+
+  /* ── GUARANTEE ── */
+  .guarantee {
+    background: var(--cream);
+    text-align: center;
+    padding: 48px 24px;
+  }
+
+  .guarantee h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .guarantee p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">⚡ Limited Time Offer</div>
+  <h1>History <em>Volt</em></h1>
+  <p class="hero-sub">Complete Creator Bundle</p>
+  <p class="hero-desc">Everything you need to build a history content brand — the full ebook guide, ready-to-use Canva templates, and viral-ready clips.</p>
+
+  <div class="hero-price">
+    <div class="price-was">Worth $30+</div>
+    <div class="price-now"><sup>$</sup>3</div>
+    <div class="price-note">One-time payment · Instant access</div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="https://nowpayments.io/payment/?iid=4894684699" class="btn-primary" target="_blank">Get instant access →</a>
+    <div class="payment-logos">
+      <div class="pay-chip">💳 Visa / Mastercard</div>
+      <div class="pay-chip">🅿️ PayPal</div>
+      <div class="pay-chip">📱 Apple Pay</div>
+      <div class="pay-chip">₿ Crypto</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="section">
+  <div class="section-label">What you get</div>
+  <h2 class="section-title">Everything in the bundle</h2>
+
+  <div class="bundle-grid">
+    <div class="bundle-card">
+      <span class="bundle-icon">📖</span>
+      <h3>The full guide</h3>
+      <p>A complete ebook on building your history content brand from scratch — strategy, storytelling, monetization.</p>
+    </div>
+    <div class="bundle-card">
+      <span class="bundle-icon">🎨</span>
+      <h3>Canva templates</h3>
+      <p>Professional, ready-to-edit templates for posts, thumbnails, and carousels — just swap the content.</p>
+    </div>
+    <div class="bundle-card">
+      <span class="bundle-icon">🎬</span>
+      <h3>The clips</h3>
+      <p>Pre-made video clips ready to use in your history content — saves you hours of editing time.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHECKOUT -->
+<div class="checkout-wrap" id="checkout">
+  <div class="section-label" style="text-align:center; margin-bottom: 20px;">Secure checkout</div>
+  <div class="checkout-card">
+    <div class="checkout-header">
+      <h2>History Volt Bundle</h2>
+      <p>Ebook · Templates · Clips — instant Google Drive access</p>
+    </div>
+    <div class="checkout-body">
+      <div class="order-line">
+        <span class="label">Full guide (ebook)</span>
+        <span class="value">✓ included</span>
+      </div>
+      <div class="order-line">
+        <span class="label">Canva templates</span>
+        <span class="value">✓ included</span>
+      </div>
+      <div class="order-line">
+        <span class="label">Video clips</span>
+        <span class="value">✓ included</span>
+      </div>
+      <div class="order-line total" style="margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <span class="label">Total today</span>
+        <span class="value">$3.00</span>
+      </div>
+
+      <div class="method-title">Choose your payment method</div>
+
+      <div class="methods">
+        <button class="method-btn active" onclick="pick(this,'card')">
+          <span class="method-icon">💳</span> Card
+        </button>
+        <button class="method-btn" onclick="pick(this,'paypal')">
+          <span class="method-icon">🅿️</span> PayPal
+        </button>
+        <button class="method-btn" onclick="pick(this,'apple')">
+          <span class="method-icon">📱</span> Apple Pay
+        </button>
+        <button class="method-btn" onclick="pick(this,'crypto')">
+          <span class="method-icon">₿</span> Crypto
+        </button>
+      </div>
+
+      <div class="crypto-note" id="cryptoNote">
+        Pay with USDT, BTC, ETH and 50+ coins — you'll be redirected to a secure crypto checkout page.
+      </div>
+
+      <!-- 
+        ⬇️ REPLACE href="#" WITH YOUR NOWPAYMENTS LINK 
+           e.g. href="https://nowpayments.io/payment-link/your-link-here"
+      -->
+      <a href="https://nowpayments.io/payment/?iid=4894684699" class="pay-btn" id="payBtn" style="display:block; text-align:center; text-decoration:none; line-height:1;" target="_blank">
+        Pay $3 &amp; get instant access →
+      </a>
+
+      <div class="secure-note">
+        🔒 Secured by NOWPayments · You receive Google Drive access instantly after payment
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUARANTEE -->
+<div class="guarantee">
+  <h3>⚡ Instant delivery, always</h3>
+  <p>After payment you receive a link to the Google Drive folder immediately. No waiting, no shipping, no hassle.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 History Volt · All rights reserved</p>
+  <p>Payments processed securely via NOWPayments · You receive USDT/USDC</p>
+  <p style="margin-top: 16px; font-size: 11px;">
+    <a href="?stats" style="color: rgba(255,255,255,0.15); text-decoration: none;">·</a>
+  </p>
+</footer>
+
+<!-- ADMIN STATS PANEL (hidden, only shows when ?stats in URL) -->
+<div id="statsPanel" style="display:none; position:fixed; bottom:20px; right:20px; background:#0e0e0e; border:1px solid #c9a84c; border-radius:10px; padding:20px 24px; color:#fafaf7; font-family:'Outfit',sans-serif; font-size:13px; z-index:9999; min-width:200px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+  <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#c9a84c; margin-bottom:12px; font-weight:500;">📊 Your page stats</div>
+  <div style="margin-bottom:8px; display:flex; justify-content:space-between; gap:24px;">
+    <span style="color:rgba(255,255,255,0.5);">Total visitors</span>
+    <span id="visitCount" style="font-weight:500; color:#c9a84c;">...</span>
+  </div>
+  <div style="margin-bottom:8px; display:flex; justify-content:space-between; gap:24px;">
+    <span style="color:rgba(255,255,255,0.5);">Today</span>
+    <span id="todayCount" style="font-weight:500;">...</span>
+  </div>
+  <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); font-size:11px; color:rgba(255,255,255,0.3);">
+    Only you can see this panel
+  </div>
+  <button onclick="document.getElementById('statsPanel').style.display='none'" style="margin-top:10px; background:transparent; border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.4); border-radius:4px; padding:4px 10px; font-size:11px; cursor:pointer; width:100%;">close</button>
+</div>
+
+<script>
+  function pick(el, method) {
+    document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    const note = document.getElementById('cryptoNote');
+    const btn  = document.getElementById('payBtn');
+    if (method === 'crypto') {
+      note.classList.add('show');
+      btn.textContent = 'Pay with crypto →';
+    } else {
+      note.classList.remove('show');
+      btn.textContent = 'Pay $3 & get instant access →';
+    }
+  }
+
+  const NAMESPACE = 'historyvolt2026';
+  const KEY = 'pageviews';
+  const TODAY_KEY = 'views_' + new Date().toISOString().slice(0,10);
+
+  async function trackVisit() {
+    try {
+      await fetch('https://api.countapi.xyz/hit/' + NAMESPACE + '/' + KEY);
+      await fetch('https://api.countapi.xyz/hit/' + NAMESPACE + '/' + TODAY_KEY);
+    } catch(e) {}
+  }
+
+  async function loadStats() {
+    try {
+      const [total, today] = await Promise.all([
+        fetch('https://api.countapi.xyz/get/' + NAMESPACE + '/' + KEY).then(r => r.json()),
+        fetch('https://api.countapi.xyz/get/' + NAMESPACE + '/' + TODAY_KEY).then(r => r.json())
+      ]);
+      document.getElementById('visitCount').textContent = (total.value || 0).toLocaleString();
+      document.getElementById('todayCount').textContent = (today.value || 0).toLocaleString();
+    } catch(e) {
+      document.getElementById('visitCount').textContent = 'unavailable';
+    }
+  }
+
+  trackVisit();
+
+  if (window.location.search.includes('stats')) {
+    document.getElementById('statsPanel').style.display = 'block';
+    loadStats();
+  }
+</script>
+</body>
+</html>
